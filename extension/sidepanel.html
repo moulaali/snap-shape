@@ -1,0 +1,306 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>SnapShape</title>
+    <link rel="stylesheet" href="sidepanel.css" />
+  </head>
+  <body>
+    <div id="snapshape-toolbar">
+      <button id="penBtn" class="snapshape-btn snapshape-icon-btn" type="button" aria-pressed="true" aria-label="Pen" title="Pen">
+        <svg class="snapshape-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4 12.5-12.5z" />
+        </svg>
+        <span class="snapshape-btn-label">Pen</span>
+      </button>
+      <button id="handBtn" class="snapshape-btn snapshape-icon-btn" type="button" aria-pressed="false" aria-label="Hand" title="Hand">
+        <svg class="snapshape-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M8 12V8a1 1 0 0 1 2 0v4" />
+          <path d="M10 12V7a1 1 0 0 1 2 0v5" />
+          <path d="M12 12V6a1 1 0 0 1 2 0v6" />
+          <path d="M14 12V7a1 1 0 0 1 2 0v9a4 4 0 0 1-4 4H11a4 4 0 0 1-4-4v-3a1 1 0 0 1 2 0v3" />
+        </svg>
+        <span class="snapshape-btn-label">Hand</span>
+      </button>
+      <button id="selectBtn" class="snapshape-btn snapshape-icon-btn" type="button" aria-pressed="false" aria-label="Select" title="Select">
+        <svg class="snapshape-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M7 3H5a2 2 0 0 0-2 2v2" />
+          <path d="M21 7V5a2 2 0 0 0-2-2h-2" />
+          <path d="M17 21h2a2 2 0 0 0 2-2v-2" />
+          <path d="M3 17v2a2 2 0 0 0 2 2h2" />
+          <path d="M7 7h10v10H7z" />
+        </svg>
+        <span class="snapshape-btn-label">Select</span>
+      </button>
+      <button id="eraserBtn" class="snapshape-btn snapshape-icon-btn" type="button" aria-pressed="false" aria-label="Eraser" title="Eraser">
+        <svg class="snapshape-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M20 20H9l-6-6a2 2 0 0 1 0-3l9-9a2 2 0 0 1 3 0l6 6a2 2 0 0 1 0 3l-7 7" />
+          <path d="M6 14l6 6" />
+        </svg>
+        <span class="snapshape-btn-label">Erase</span>
+      </button>
+      <button id="shapesBtn" class="snapshape-btn snapshape-icon-btn" type="button" aria-label="Shapes" title="Shapes" aria-expanded="false">
+        <svg class="snapshape-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="4" y="4" width="6" height="6" rx="1" />
+          <rect x="14" y="4" width="6" height="6" rx="1" />
+          <rect x="4" y="14" width="6" height="6" rx="1" />
+          <rect x="14" y="14" width="6" height="6" rx="1" />
+        </svg>
+        <span class="snapshape-btn-label">Shapes</span>
+      </button>
+      <button id="agentBtn" class="snapshape-btn snapshape-icon-btn" type="button" aria-label="Agent" title="Agent" aria-expanded="false">
+        <svg class="snapshape-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 2v2" />
+          <path d="M12 20v2" />
+          <path d="M4.9 4.9l1.4 1.4" />
+          <path d="M17.7 17.7l1.4 1.4" />
+          <path d="M2 12h2" />
+          <path d="M20 12h2" />
+          <path d="M4.9 19.1l1.4-1.4" />
+          <path d="M17.7 6.3l1.4-1.4" />
+          <circle cx="12" cy="12" r="4" />
+        </svg>
+        <span class="snapshape-btn-label">Agent</span>
+      </button>
+      <button id="clearBtn" class="snapshape-btn snapshape-icon-btn" type="button" aria-label="Clear" title="Clear">
+        <svg class="snapshape-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M3 6h18" />
+          <path d="M8 6V4h8v2" />
+          <path d="M19 6l-1 14H6L5 6" />
+          <path d="M10 11v6" />
+          <path d="M14 11v6" />
+        </svg>
+        <span class="snapshape-btn-label">Clear</span>
+      </button>
+      <button id="autocorrectBtn" class="snapshape-btn" type="button" aria-label="Auto-correct" title="Auto-correct">
+        Auto-correct
+      </button>
+      <button id="settingsBtn" class="snapshape-btn snapshape-icon-btn" type="button" aria-label="Settings" title="Settings" aria-expanded="false">
+        <svg class="snapshape-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 15.5A3.5 3.5 0 1 0 12 8.5a3.5 3.5 0 0 0 0 7z" />
+          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-1.42 3.42H18a2 2 0 0 1-2-1.72 1.65 1.65 0 0 0-1.16-1.34 1.65 1.65 0 0 0-1.69.43 2 2 0 0 1-2.83 0 1.65 1.65 0 0 0-1.69-.43 1.65 1.65 0 0 0-1.16 1.34A2 2 0 0 1 6 20.3H5.63a2 2 0 0 1-1.42-3.42l.06-.06A1.65 1.65 0 0 0 4.6 15a1.65 1.65 0 0 0-1.33-1.16A2 2 0 0 1 1.7 12v0a2 2 0 0 1 1.57-1.84A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06A2 2 0 0 1 5.63 3.7H6a2 2 0 0 1 2 1.72 1.65 1.65 0 0 0 1.16 1.34 1.65 1.65 0 0 0 1.69-.43 2 2 0 0 1 2.83 0 1.65 1.65 0 0 0 1.69.43 1.65 1.65 0 0 0 1.16-1.34A2 2 0 0 1 18 3.7h.37a2 2 0 0 1 1.42 3.42l-.06.06A1.65 1.65 0 0 0 19.4 9c.22.5.65.93 1.16 1.16A2 2 0 0 1 22.3 12v0a2 2 0 0 1-1.74 1.84A1.65 1.65 0 0 0 19.4 15z" />
+        </svg>
+        <span class="snapshape-btn-label">Settings</span>
+      </button>
+      <button id="saveBtn" class="snapshape-btn snapshape-icon-btn" type="button" aria-label="Save" title="Save">
+        <svg class="snapshape-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z" />
+          <path d="M17 21v-8H7v8" />
+          <path d="M7 3v5h8" />
+        </svg>
+        <span class="snapshape-btn-label">Save</span>
+      </button>
+      <button id="cloneBtn" class="snapshape-btn snapshape-icon-btn" type="button" aria-label="Copy/Clone" title="Copy/Clone">
+        <svg class="snapshape-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="9" y="9" width="13" height="13" rx="2" />
+          <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+        </svg>
+        <span class="snapshape-btn-label">Clone</span>
+      </button>
+      <button id="newFileBtn" class="snapshape-btn snapshape-icon-btn" type="button" aria-label="New file" title="New file">
+        <svg class="snapshape-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+          <path d="M14 2v6h6" />
+          <path d="M12 11v6" />
+          <path d="M9 14h6" />
+        </svg>
+        <span class="snapshape-btn-label">New</span>
+      </button>
+      <button id="openBtn" class="snapshape-btn snapshape-icon-btn" type="button" aria-label="Open" title="Open">
+        <svg class="snapshape-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M20 20H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h6l2 2h8a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2z" />
+          <path d="M12 11v6" />
+          <path d="M9 14h6" />
+        </svg>
+        <span class="snapshape-btn-label">Open</span>
+      </button>
+      <button id="openMenuBtn" class="snapshape-btn" type="button" aria-label="Recent projects" title="Recent projects">
+        <span aria-hidden="true">▾</span>
+      </button>
+      <button id="importBtn" class="snapshape-btn snapshape-icon-btn" type="button" aria-label="Import" title="Import">
+        <svg class="snapshape-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 21V9" />
+          <path d="M8 13l4-4 4 4" />
+          <path d="M4 3h16" />
+        </svg>
+        <span class="snapshape-btn-label">Import</span>
+      </button>
+      <button id="exportBtn" class="snapshape-btn snapshape-icon-btn" type="button" aria-label="Export" title="Export">
+        <svg class="snapshape-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 3v12" />
+          <path d="M8 7l4-4 4 4" />
+          <path d="M4 21h16" />
+        </svg>
+        <span class="snapshape-btn-label">Export</span>
+      </button>
+      <button id="popoutBtn" class="snapshape-btn snapshape-icon-btn" type="button" aria-label="Pop out" title="Pop out">
+        <svg class="snapshape-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M14 3h7v7" />
+          <path d="M21 3l-9 9" />
+          <path d="M10 7H7a4 4 0 0 0-4 4v6a4 4 0 0 0 4 4h6a4 4 0 0 0 4-4v-3" />
+        </svg>
+        <span class="snapshape-btn-label">Popout</span>
+      </button>
+
+      <div id="snapshape-autosave-indicator" aria-hidden="true" hidden>Autosaved</div>
+    </div>
+
+    <div id="snapshape-settings" aria-label="Gemini settings" hidden>
+      <div id="snapshape-settings-inner">
+        <input id="geminiApiKeyInput" class="snapshape-input" type="password" placeholder="Gemini API key" autocomplete="off" />
+        <button id="saveApiKeyBtn" class="snapshape-btn" type="button">Save</button>
+      </div>
+    </div>
+
+    <input id="snapshape-shape-editor" type="text" autocomplete="off" spellcheck="false" aria-label="Shape name" hidden />
+
+    <textarea id="snapshape-text-editor" autocomplete="off" spellcheck="false" aria-label="Text" hidden></textarea>
+
+    <div id="snapshape-open-menu" class="snapshape-context-menu" hidden></div>
+
+    <div id="snapshape-shapes-menu" class="snapshape-context-menu snapshape-shapes-menu" hidden>
+      <button type="button" class="snapshape-shape-item" data-shape="db" aria-label="Database" title="Database">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <ellipse cx="12" cy="5" rx="7" ry="3" />
+          <path d="M5 5v10c0 1.7 3.1 3 7 3s7-1.3 7-3V5" />
+          <path d="M5 10c0 1.7 3.1 3 7 3s7-1.3 7-3" />
+        </svg>
+        <span>DB</span>
+      </button>
+      <button type="button" class="snapshape-shape-item" data-shape="user" aria-label="User" title="User">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M20 21a8 8 0 0 0-16 0" />
+          <circle cx="12" cy="7" r="4" />
+        </svg>
+        <span>User</span>
+      </button>
+      <button type="button" class="snapshape-shape-item" data-shape="mobile" aria-label="Mobile" title="Mobile">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="7" y="2" width="10" height="20" rx="2" ry="2" />
+          <path d="M11 18h2" />
+        </svg>
+        <span>Mobile</span>
+      </button>
+      <button type="button" class="snapshape-shape-item" data-shape="browser" aria-label="Browser" title="Browser">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="3" y="4" width="18" height="16" rx="2" />
+          <path d="M3 8h18" />
+          <path d="M7 6h.01" />
+          <path d="M11 6h.01" />
+          <path d="M15 6h.01" />
+        </svg>
+        <span>Web</span>
+      </button>
+      <button type="button" class="snapshape-shape-item" data-shape="objectStore" aria-label="Object store" title="Object store">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M7 10V7a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v3" />
+          <path d="M6 10h12l-1 10H7L6 10z" />
+          <path d="M10 14h4" />
+        </svg>
+        <span>Store</span>
+      </button>
+      <button type="button" class="snapshape-shape-item" data-shape="cloud" aria-label="Cloud" title="Cloud">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M17.5 19a4.5 4.5 0 0 0 0-9 7 7 0 0 0-13.6 2A3.5 3.5 0 0 0 6.5 19h11z" />
+        </svg>
+        <span>Cloud</span>
+      </button>
+      <button type="button" class="snapshape-shape-item" data-shape="container" aria-label="Container" title="Container">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 3" aria-hidden="true">
+          <rect x="4" y="6" width="16" height="14" rx="3" />
+        </svg>
+        <span>Box</span>
+      </button>
+      <button type="button" class="snapshape-shape-item" data-shape="text" aria-label="Text" title="Text">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <text x="4" y="16" font-size="12" font-weight="700" font-family="system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" fill="currentColor">Aa</text>
+        </svg>
+        <span>Text</span>
+      </button>
+    </div>
+
+    <input id="snapshape-import-file" type="file" accept="application/json,.json" hidden />
+
+    <canvas id="snapshape-canvas"></canvas>
+
+    <div id="snapshape-agent-panel" aria-label="Agent" hidden>
+      <div id="snapshape-agent-header">
+        <div id="snapshape-agent-title">Agent</div>
+        <button id="snapshape-agent-close" type="button" aria-label="Close agent" title="Close">×</button>
+      </div>
+      <div id="snapshape-agent-log" aria-label="Agent messages"></div>
+      <form id="snapshape-agent-form">
+        <input id="snapshape-agent-input" class="snapshape-input" type="text" placeholder="Try: insert a system design template" autocomplete="off" />
+        <button id="snapshape-agent-send" class="snapshape-btn" type="submit">Send</button>
+      </form>
+    </div>
+
+    <div id="snapshape-zoom" aria-label="Zoom controls">
+      <button id="zoomOutBtn" class="snapshape-zoom-btn" type="button" aria-label="Zoom out" title="Zoom out">
+        <span aria-hidden="true">−</span>
+      </button>
+      <button id="zoomResetBtn" class="snapshape-zoom-reset" type="button" aria-label="Fit to window" title="Fit to window">
+        <span id="zoomPct" aria-hidden="true">100%</span>
+      </button>
+      <button id="zoomInBtn" class="snapshape-zoom-btn" type="button" aria-label="Zoom in" title="Zoom in">
+        <span aria-hidden="true">+</span>
+      </button>
+    </div>
+
+    <div id="snapshape-context-menu" class="snapshape-context-menu" hidden>
+      <button type="button" class="snapshape-context-item snapshape-context-icon-item" data-shape="db" aria-label="Database" title="Database">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <ellipse cx="12" cy="5" rx="7" ry="3" />
+          <path d="M5 5v10c0 1.7 3.1 3 7 3s7-1.3 7-3V5" />
+          <path d="M5 10c0 1.7 3.1 3 7 3s7-1.3 7-3" />
+        </svg>
+      </button>
+      <button type="button" class="snapshape-context-item snapshape-context-icon-item" data-shape="user" aria-label="User" title="User">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M20 21a8 8 0 0 0-16 0" />
+          <circle cx="12" cy="7" r="4" />
+        </svg>
+      </button>
+      <button type="button" class="snapshape-context-item snapshape-context-icon-item" data-shape="mobile" aria-label="Mobile" title="Mobile">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="7" y="2" width="10" height="20" rx="2" ry="2" />
+          <path d="M11 18h2" />
+        </svg>
+      </button>
+      <button type="button" class="snapshape-context-item snapshape-context-icon-item" data-shape="browser" aria-label="Browser" title="Browser">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="3" y="4" width="18" height="16" rx="2" />
+          <path d="M3 8h18" />
+          <path d="M7 6h.01" />
+          <path d="M11 6h.01" />
+          <path d="M15 6h.01" />
+        </svg>
+      </button>
+      <button type="button" class="snapshape-context-item snapshape-context-icon-item" data-shape="objectStore" aria-label="Object store" title="Object store">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M7 10V7a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v3" />
+          <path d="M6 10h12l-1 10H7L6 10z" />
+          <path d="M10 14h4" />
+        </svg>
+      </button>
+      <button type="button" class="snapshape-context-item snapshape-context-icon-item" data-shape="cloud" aria-label="Cloud" title="Cloud">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M17.5 19a4.5 4.5 0 0 0 0-9 7 7 0 0 0-13.6 2A3.5 3.5 0 0 0 6.5 19h11z" />
+        </svg>
+      </button>
+      <button type="button" class="snapshape-context-item snapshape-context-icon-item" data-shape="container" aria-label="Container" title="Container">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 3" aria-hidden="true">
+          <rect x="4" y="6" width="16" height="14" rx="3" />
+        </svg>
+      </button>
+      <button type="button" class="snapshape-context-item snapshape-context-icon-item" data-shape="text" aria-label="Text" title="Text">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <text x="4" y="16" font-size="12" font-weight="700" font-family="system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" fill="currentColor">Aa</text>
+        </svg>
+      </button>
+    </div>
+
+    <script type="module" src="sidepanel.js"></script>
+  </body>
+</html>

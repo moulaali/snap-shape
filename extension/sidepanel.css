@@ -1,0 +1,471 @@
+html,
+body {
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+  background-color: #e6e6e6;
+  background-image:
+    radial-gradient(circle, rgba(255, 59, 48, 0.30) 1px, transparent 1px),
+    radial-gradient(circle, rgba(255, 59, 48, 0.18) 1px, transparent 1px);
+  background-size: 16px 16px;
+  background-position: 0 0, 8px 8px;
+}
+
+#snapshape-toolbar {
+  position: absolute;
+  top: 18px;
+  left: 18px;
+  right: 18px;
+  display: flex;
+  gap: 28px;
+  padding: 20px;
+  border-radius: 22px;
+  background: rgba(255, 255, 255, 0.92);
+  color: #111;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+  font-size: 18px;
+  user-select: none;
+  z-index: 2;
+}
+
+#snapshape-autosave-indicator {
+  margin-left: auto;
+  align-self: center;
+  padding: 8px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(0, 0, 0, 0.10);
+  background: rgba(0, 0, 0, 0.03);
+  color: rgba(17, 17, 17, 0.72);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.2px;
+  line-height: 1;
+  pointer-events: none;
+  opacity: 1;
+  transition: opacity 180ms ease;
+}
+
+#snapshape-autosave-indicator[hidden] {
+  display: none !important;
+}
+
+#snapshape-settings {
+  position: absolute;
+  top: 110px;
+  left: 18px;
+  right: 18px;
+  z-index: 3;
+}
+
+#snapshape-settings-inner {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid rgba(0, 0, 0, 0.12);
+}
+
+#snapshape-shape-editor {
+  position: absolute;
+  z-index: 50;
+  padding: 0 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(17, 17, 17, 0.18);
+  background: rgba(255, 255, 255, 0.92);
+  color: rgba(17, 17, 17, 0.92);
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+  font-size: 14px;
+  outline: none;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.12);
+}
+
+#snapshape-text-editor {
+  position: absolute;
+  z-index: 5;
+  min-height: 72px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid rgba(17, 17, 17, 0.18);
+  background: rgba(255, 255, 255, 0.92);
+  color: rgba(17, 17, 17, 0.92);
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+  font-size: 14px;
+  line-height: 1.35;
+  outline: none;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.12);
+  resize: none;
+}
+
+.snapshape-input {
+  height: 48px;
+  width: 260px;
+  padding: 0 14px;
+  border: 1px solid rgba(0, 0, 0, 0.15);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.9);
+  color: #111;
+  outline: none;
+}
+
+.snapshape-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 56px;
+  padding: 0 18px;
+  border: 1px solid rgba(0, 0, 0, 0.15);
+  border-radius: 14px;
+  background: rgba(0, 0, 0, 0.04);
+  color: #111;
+  cursor: pointer;
+  position: relative;
+}
+
+.snapshape-btn[title]::after,
+.snapshape-btn[title]::before {
+  opacity: 0;
+  transform: translate(-50%, -6px);
+  transition:
+    opacity 120ms ease,
+    transform 120ms ease;
+  pointer-events: none;
+}
+
+.snapshape-btn[title]::after {
+  content: attr(title);
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 10px);
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: rgba(17, 17, 17, 0.92);
+  color: rgba(255, 255, 255, 0.96);
+  font-size: 12px;
+  line-height: 1;
+  white-space: nowrap;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.18);
+  z-index: 100;
+}
+
+.snapshape-btn[title]::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 2px);
+  width: 0;
+  height: 0;
+  border-left: 7px solid transparent;
+  border-right: 7px solid transparent;
+  border-top: 7px solid rgba(17, 17, 17, 0.92);
+  z-index: 99;
+}
+
+.snapshape-btn[title]:hover::after,
+.snapshape-btn[title]:hover::before,
+.snapshape-btn[title]:focus-visible::after,
+.snapshape-btn[title]:focus-visible::before {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+.snapshape-icon-btn {
+  width: 64px;
+  padding: 0;
+  flex-direction: column;
+  gap: 6px;
+  height: 72px;
+}
+
+.snapshape-btn-label {
+  font-size: 11px;
+  line-height: 1;
+  opacity: 0.82;
+  white-space: nowrap;
+}
+
+.snapshape-icon {
+  width: 28px;
+  height: 28px;
+  display: block;
+}
+
+.snapshape-btn[aria-pressed="true"] {
+  background: rgba(0, 0, 0, 0.12);
+  border-color: rgba(0, 0, 0, 0.25);
+}
+
+.snapshape-context-menu {
+  position: fixed;
+  z-index: 60;
+  min-width: 190px;
+  padding: 8px;
+  border-radius: 14px;
+  border: 1px solid rgba(17, 17, 17, 0.14);
+  background: rgba(255, 255, 255, 0.96);
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.16);
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+}
+
+.snapshape-context-item {
+  width: 100%;
+  height: 38px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: rgba(17, 17, 17, 0.92);
+  font-size: 13px;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+}
+
+.snapshape-context-item:hover,
+.snapshape-context-item:focus-visible {
+  background: rgba(0, 0, 0, 0.06);
+  outline: none;
+}
+
+#snapshape-open-menu {
+  position: fixed;
+  z-index: 70;
+}
+
+.snapshape-shapes-menu {
+  position: fixed;
+  z-index: 70;
+  min-width: 260px;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.snapshape-shapes-menu[hidden] {
+  display: none !important;
+}
+
+.snapshape-shape-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 64px;
+  padding: 8px;
+  border: 1px solid rgba(17, 17, 17, 0.14);
+  border-radius: 14px;
+  background: rgba(0, 0, 0, 0.02);
+  color: rgba(17, 17, 17, 0.92);
+  cursor: pointer;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.snapshape-shape-item svg {
+  width: 26px;
+  height: 26px;
+}
+
+.snapshape-shape-item:hover,
+.snapshape-shape-item:focus-visible {
+  background: rgba(0, 0, 0, 0.06);
+  outline: none;
+}
+
+.snapshape-recents-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+}
+
+.snapshape-recents-delete {
+  width: 30px;
+  height: 30px;
+  border-radius: 10px;
+  border: 1px solid rgba(17, 17, 17, 0.14);
+  background: rgba(0, 0, 0, 0.03);
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.snapshape-recents-delete:hover {
+  background: rgba(0, 0, 0, 0.08);
+}
+
+#snapshape-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  touch-action: none;
+  cursor: crosshair;
+}
+
+#snapshape-canvas[data-cursor='hand'] {
+  cursor: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='24'%20height='24'%20viewBox='0%200%2024%2024'%20fill='none'%20stroke='%23111'%20stroke-width='2'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Cpath%20d='M8%2012V8a1%201%200%200%201%202%200v4'/%3E%3Cpath%20d='M10%2012V7a1%201%200%200%201%202%200v5'/%3E%3Cpath%20d='M12%2012V6a1%201%200%200%201%202%200v6'/%3E%3Cpath%20d='M14%2012V7a1%201%200%200%201%202%200v9a4%204%200%200%201-4%204H11a4%204%200%200%201-4-4v-3a1%201%200%200%201%202%200v3'/%3E%3C/svg%3E") 12 12, grab !important;
+}
+
+#snapshape-canvas[data-cursor='grabbing'] {
+  cursor: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='24'%20height='24'%20viewBox='0%200%2024%2024'%20fill='none'%20stroke='%23111'%20stroke-width='2'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Cpath%20d='M9%2011V8a1%201%200%200%201%202%200v3'/%3E%3Cpath%20d='M11%2011V7a1%201%200%200%201%202%200v4'/%3E%3Cpath%20d='M13%2011V8a1%201%200%200%201%202%200v6a4%204%200%200%201-4%204h-1a4%204%200%200%201-4-4v-1a1%201%200%200%201%202%200v1'/%3E%3C/svg%3E") 12 12, grabbing !important;
+}
+
+#snapshape-canvas[data-tool='pen'] {
+  cursor: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='24'%20height='24'%20viewBox='0%200%2024%2024'%3E%3Cpath%20d='M16.5%203.5a2.1%202.1%200%200%201%203%203L7%2019l-4%201%201-4%2012.5-12.5z'%20fill='none'%20stroke='%23111'%20stroke-width='2'%20stroke-linecap='round'%20stroke-linejoin='round'/%3E%3C/svg%3E") 4 20, crosshair;
+}
+
+#snapshape-canvas[data-tool='eraser'] {
+  cursor: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='24'%20height='24'%20viewBox='0%200%2024%2024'%3E%3Cpath%20d='M20%2020H9l-6-6a2%202%200%200%201%200-3l9-9a2%202%200%200%201%203%200l6%206a2%202%200%200%201%200%203l-7%207'%20fill='none'%20stroke='%23111'%20stroke-width='2'%20stroke-linecap='round'%20stroke-linejoin='round'/%3E%3Cpath%20d='M6%2014l6%206'%20fill='none'%20stroke='%23111'%20stroke-width='2'%20stroke-linecap='round'%20stroke-linejoin='round'/%3E%3C/svg%3E") 6 18, crosshair;
+}
+
+#snapshape-zoom {
+  position: absolute;
+  right: 18px;
+  bottom: 18px;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  box-shadow: 0 12px 26px rgba(0, 0, 0, 0.14);
+  z-index: 4;
+  user-select: none;
+}
+
+.snapshape-zoom-btn {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  border: 1px solid rgba(0, 0, 0, 0.15);
+  background: rgba(0, 0, 0, 0.04);
+  color: #111;
+  cursor: pointer;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.snapshape-zoom-reset {
+  height: 42px;
+  padding: 0 12px;
+  border-radius: 12px;
+  border: 1px solid rgba(0, 0, 0, 0.15);
+  background: rgba(0, 0, 0, 0.04);
+  color: #111;
+  cursor: pointer;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.2px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 64px;
+}
+
+.snapshape-zoom-btn:hover,
+.snapshape-zoom-reset:hover {
+  background: rgba(0, 0, 0, 0.08);
+}
+
+.snapshape-zoom-btn:active,
+.snapshape-zoom-reset:active {
+  background: rgba(0, 0, 0, 0.12);
+}
+
+.snapshape-zoom-btn:focus-visible,
+.snapshape-zoom-reset:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(255, 59, 48, 0.22);
+  border-color: rgba(255, 59, 48, 0.42);
+}
+
+#snapshape-agent-panel {
+  position: absolute;
+  left: 18px;
+  top: 110px;
+  width: 360px;
+  max-width: calc(100% - 36px);
+  border-radius: 18px;
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  background: rgba(255, 255, 255, 0.96);
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.16);
+  z-index: 6;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+  color: rgba(17, 17, 17, 0.92);
+  overflow: hidden;
+}
+
+#snapshape-agent-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 12px;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.10);
+  background: rgba(0, 0, 0, 0.03);
+}
+
+#snapshape-agent-title {
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.2px;
+}
+
+#snapshape-agent-close {
+  width: 34px;
+  height: 34px;
+  border-radius: 12px;
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  background: rgba(0, 0, 0, 0.04);
+  color: #111;
+  cursor: pointer;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+#snapshape-agent-close:hover {
+  background: rgba(0, 0, 0, 0.08);
+}
+
+#snapshape-agent-log {
+  padding: 10px 12px;
+  height: 160px;
+  overflow: auto;
+  font-size: 12px;
+  line-height: 1.35;
+}
+
+#snapshape-agent-form {
+  display: flex;
+  gap: 8px;
+  padding: 10px 12px 12px 12px;
+  border-top: 1px solid rgba(0, 0, 0, 0.10);
+}
+
+#snapshape-agent-input.snapshape-input {
+  flex: 1;
+  width: auto;
+  height: 42px;
+}
+
+#snapshape-agent-send.snapshape-btn {
+  height: 42px;
+  padding: 0 14px;
+  border-radius: 12px;
+  font-size: 13px;
+  font-weight: 800;
+}

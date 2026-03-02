@@ -1,0 +1,13 @@
+.DS_Store
+.idea/
+*.iml
+.venv/
+node_modules/
+dist/
+build/
+
+# logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+*.log

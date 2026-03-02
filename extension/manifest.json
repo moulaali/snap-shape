@@ -1,0 +1,14 @@
+{
+  "manifest_version": 3,
+  "name": "SnapShape (Step 1)",
+  "version": "0.1.0",
+  "description": "Draw in a Chrome side panel with a simple pen/eraser toolbar.",
+  "permissions": ["windows", "storage", "downloads"],
+  "host_permissions": ["https://generativelanguage.googleapis.com/*"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "Open SnapShape"
+  }
+}
